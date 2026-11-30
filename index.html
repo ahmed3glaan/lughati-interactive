@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لغتي تفاعلي — الدرس الأول</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +14,7 @@
    COLOUR and TYPE: book blue, teal, peach, orange on white/mint; Kufi for headings, Naskh with full tashkeel for reading.
    LAYOUT: one book page per section, tab strip of sections, page-turn buttons, report at the end. */
 :root{--bg:#e9f4f1;--paper:#fff;--ink:#12314a;--muted:#5b7488;--mint:#dcefea;--line:#c9dde3;--ok:#178a4a;--okbg:#e3f6ea;--bad:#c9341f;--badbg:#fde8e4;--sel:#fff3c4;--now:#fff1b8;--story:#0f5f74}
-@supports (color:light-dark(#000,#fff)){:root{--story:light-dark(#0f5f74,#8fd6e0)}}
-:root{color-scheme:light;--blue:#2c69b0;--blue2:#4aa5df;--teal:#43b5a8;--peach:#f1c39a;--orange:#ef5a29}
-@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
---bg:light-dark(#e9f4f1,#0e1820);--paper:light-dark(#fff,#15222c);--ink:light-dark(#12314a,#e4edf3);--muted:light-dark(#5b7488,#9db2c1);
---mint:light-dark(#dcefea,#1a2e33);--line:light-dark(#c9dde3,#2a3e4b);--blue:#2c69b0;--blue2:#4aa5df;--teal:#43b5a8;--peach:#f1c39a;--orange:#ef5a29;
---ok:light-dark(#178a4a,#4fd18a);--okbg:light-dark(#e3f6ea,#143325);--bad:light-dark(#c9341f,#ff7d6b);--badbg:light-dark(#fde8e4,#3a1d19);
---sel:light-dark(#fff3c4,#4a3d12);--now:light-dark(#fff1b8,#4b4213)}}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--blue:#2c69b0;--blue2:#4aa5df;--teal:#43b5a8;--peach:#f1c39a;--orange:#ef5a29}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -60,7 +54,6 @@ section.page{display:block;margin-bottom:18px;background:var(--paper);border-rad
 .slot{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--paper);display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}
 .slot img{width:100%;aspect-ratio:1.05;object-fit:cover;border-radius:10px;background:#fff}
 .slot .q{font-family:"Noto Naskh Arabic",serif;font-size:20px;font-weight:700;color:var(--blue)}
-:root[data-theme=dark] .slot .q{color:var(--blue2)}
 .slot .q.s{font-size:17px;font-weight:600;color:var(--ink);text-align:start}
 .slot .fill{min-height:46px;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;font-family:"Noto Naskh Arabic",serif;font-size:18px;color:var(--muted);background:none;width:100%}
 .slot.act{border-color:var(--orange);box-shadow:0 0 0 3px #ef5a2930}
@@ -70,7 +63,6 @@ section.page{display:block;margin-bottom:18px;background:var(--paper);border-rad
 @keyframes sh{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(3px)}}
 .bank{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding:14px;border-radius:14px;background:var(--mint)}
 .chip{border:2px solid var(--blue);background:var(--paper);color:var(--blue);border-radius:12px;padding:6px 16px;min-height:46px;font-family:"Noto Naskh Arabic",serif;font-size:19px;font-weight:700}
-:root[data-theme=dark] .chip{color:var(--blue2);border-color:var(--blue2)}
 .chip:disabled{opacity:.3;cursor:default}
 .res{margin-top:12px;font-weight:700;min-height:1.7em}
 .res.ok{color:var(--ok)}
@@ -110,7 +102,6 @@ section.page{display:block;margin-bottom:18px;background:var(--paper);border-rad
 .oral summary{cursor:pointer;color:var(--blue);font-size:14px}
 .task .tk{width:36px;height:36px;margin-inline-start:-4px}.icon{border:1px solid var(--line);background:var(--paper);border-radius:10px;width:44px;height:44px;display:grid;place-items:center;flex:none}
 .icon svg{width:20px;height:20px;fill:var(--blue)}
-:root[data-theme=dark] .icon svg{fill:var(--blue2)}
 /* extract */
 .targets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .targets button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 14px;min-height:44px;font-size:15px}
@@ -146,7 +137,6 @@ section.page{display:block;margin-bottom:18px;background:var(--paper);border-rad
 .wcard{position:fixed;inset-inline:0;bottom:14px;margin:auto;width:min(92vw,460px);background:var(--paper);border:2px solid var(--orange);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -12px #0007;z-index:40;display:none;gap:12px;align-items:center}
 .wcard.on{display:flex}
 .wcard .wd{font-family:"Noto Naskh Arabic",serif;font-size:28px;font-weight:700;color:var(--blue)}
-:root[data-theme=dark] .wcard .wd{color:var(--blue2)}
 .wcard .mn{flex:1;font-size:15px}
 .wcard .mn small{display:block;color:var(--muted);font-size:13px}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}
