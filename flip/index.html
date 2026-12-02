@@ -227,13 +227,13 @@ $('#book').innerHTML=html.join('');
 const HS={};Object.values(PAGES).flat().forEach(h=>HS[h.id]=h);
 const LAST=ORDER.length+1;
 
-const pf=new St.PageFlip($('#book'),{width:600,height:728,size:'stretch',minWidth:200,maxWidth:1000,minHeight:243,maxHeight:1214,showCover:true,usePortrait:true,mobileScrollSupport:false,maxShadowOpacity:.4,flippingTime:800,disableFlipByClick:true,startPage:LAST,autoSize:true});
+const pf=new St.PageFlip($('#book'),{width:600,height:728,size:'stretch',minWidth:200,maxWidth:1000,minHeight:243,maxHeight:1214,showCover:true,usePortrait:true,mobileScrollSupport:false,maxShadowOpacity:.4,flippingTime:800,disableFlipByClick:false,showPageCorners:false,clickEventForward:false,swipeDistance:40,startPage:LAST,autoSize:true});
 pf.loadFromHTML($$('#book .page'));
 
 /* ---------- navigation (book reads right-to-left, pages are stored reversed) ---------- */
 const visible=()=>$$('#book .page').filter(p=>p.dataset.n&&getComputedStyle(p).display!=='none'&&p.getBoundingClientRect().width>0).map(p=>+p.dataset.n).sort((a,b)=>a-b);
 const label=()=>{const v=visible();$('#lbl').textContent=v.length?'صفحة '+v.map(ar).join('–'):(pf.getCurrentPageIndex()>=LAST?'الغلاف':'النهاية')};
-const go=d=>{stopAll();closePops();const s=pf.getSettings();s.disableFlipByClick=false;try{d>0?pf.flipPrev():pf.flipNext()}finally{s.disableFlipByClick=true}};
+const go=d=>{stopAll();closePops();d>0?pf.flipPrev():pf.flipNext()};
 $('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);
 addEventListener('keydown',e=>{if($('#sheet').classList.contains('on'))return;if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
 pf.on('flip',()=>{stopAll();closePops();setTimeout(label,60)});
@@ -272,7 +272,17 @@ const M_AUDIO=['words/w01','words/w02','words/w03','words/w04','words/w05'],M_ME
 const drawLines=()=>{const s=$('#mline');if(!s)return;s.innerHTML=[...matched].map(k=>{const a=Object.values(HS).find(h=>h.t==='ma'&&h.k===k).b,b=Object.values(HS).find(h=>h.t==='mb'&&h.k===k).b;
   return `<line x1="${a[0]}" y1="${(a[1]+a[3])/2}" x2="${b[2]}" y2="${(b[1]+b[3])/2}" stroke="#178a4a" stroke-width="7" stroke-linecap="round"/><circle cx="${a[0]}" cy="${(a[1]+a[3])/2}" r="10" fill="#178a4a"/><circle cx="${b[2]}" cy="${(b[1]+b[3])/2}" r="10" fill="#178a4a"/>`}).join('')};
 
-document.addEventListener('click',e=>{const el=e.target.closest('.hs');if(!el)return;const h=HS[el.dataset.id];if(!h)return;closePops();
+/* The book only turns when a page is pressed and dragged. A press that does not move is a tap on the page. */
+let lastUp=null;
+addEventListener('pointerup',e=>{lastUp={x:e.clientX,y:e.clientY}},true);
+const origStop=pf.userStop.bind(pf);
+pf.userStop=(pos,isSwipe)=>{
+  if(!isSwipe&&!(pf.isUserTouch&&pf.isUserMove)){pf.isUserTouch=false;pf.isUserMove=false;
+    if(lastUp){const t=document.elementFromPoint(lastUp.x,lastUp.y);const el=t&&t.closest('#book .hs');lastUp=null;if(el)act(el)}
+    return}
+  origStop(pos,isSwipe)};
+document.addEventListener('click',e=>{if(e.detail!==0)return;const el=e.target.closest('#book .hs');if(el)act(el)});
+const act=el=>{const h=HS[el.dataset.id];if(!h)return;closePops();
   if(h.t==='read'){readPara(h.n,h.p);return}
   if(h.t==='say'){stopAll();el.classList.add('on');playList(h.clips).then(()=>el.classList.remove('on'));
     if(h.note){note.innerHTML=`<small>إجابةٌ مقترحةٌ</small>${h.note}`;place(note,el)}
@@ -298,7 +308,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('.hs');if(!el)re
       if(matched.size===5){toast('أكملتَ النشاطَ!');setTimeout(()=>play('feedback/f03'),1800)}}
     else{maFirst[maSel.k]=true;wrong(el)}return}
   if(h.t==='ex'){openSheet('extract',h.row);return}
-});
+};
 
 /* ---------- activity sheet ---------- */
 const sheet=$('#sheet');
